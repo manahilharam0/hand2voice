@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#022B44">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottom_nav">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:text="Sign to Text / Speech"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"/>
+
+            <TextView
+                android:text="Show your signs to camera for translation"
+                android:textColor="#C8D6E5"
+                android:textSize="14sp"
+                android:layout_marginTop="6dp"
+                android:layout_gravity="center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:orientation="vertical"
+                android:background="@drawable/camera_card_bg"
+                android:layout_marginTop="25dp"
+                android:padding="12dp">
+
+                <TextView
+                    android:text="Recording"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:padding="6dp"
+                    android:background="@drawable/recording_bg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/cameraPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="20dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/translation_bg"
+                android:layout_marginTop="20dp"
+                android:padding="16dp">
+
+                <TextView
+                    android:text="Detected Letter:"
+                    android:textColor="#0F172A"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/resultText"
+                    android:text="Show Signs..."
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="6dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#0D3B55"
+                android:layout_marginTop="14dp"
+                android:padding="16dp"
+                android:elevation="4dp">
+
+                <TextView
+                    android:text="Current Word:"
+                    android:textColor="#10BBD6"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/wordText"
+                    android:text=""
+                    android:textColor="#FFFFFF"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.15"
+                    android:layout_marginTop="6dp"
+                    android:minHeight="40dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <TextView
+                android:text="Suggestions:"
+                android:textColor="#10BBD6"
+                android:textSize="12sp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="4dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <LinearLayout
+                android:id="@+id/suggestionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="6dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#05202F"
+                android:layout_marginTop="10dp"
+                android:padding="16dp"
+                android:elevation="4dp">
+
+                <TextView
+                    android:text="Full Sentence:"
+                    android:textColor="#10BBD6"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/sentenceText"
+                    android:text=""
+                    android:textColor="#E0F7FA"
+                    android:textSize="18sp"
+                    android:layout_marginTop="6dp"
+                    android:minHeight="50dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <!-- Space + Backspace -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="18dp"
+                android:weightSum="2">
+
+                <Button
+                    android:id="@+id/spaceBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:text="Space ␣"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="6dp"
+                    android:backgroundTint="#10BBD6"/>
+
+                <Button
+                    android:id="@+id/backspaceBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:text="⌫ Delete"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="#1565C0"/>
+            </LinearLayout>
+
+            <!-- Speak (with toggle arrow) + Clear -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:weightSum="2">
+
+                <!-- ✅ Speak button with toggle arrow in top-right corner -->
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp">
+
+                    <Button
+                        android:id="@+id/speakBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="🔊 Speak"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:backgroundTint="#2E7D32"/>
+
+                    <!-- Toggle arrow — top right corner -->
+                    <TextView
+                        android:id="@+id/speakToggleArrow"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:text="▲"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:gravity="center"
+                        android:background="#1A5C1A"
+                        android:layout_gravity="top|end"
+                        android:padding="2dp"/>
+
+                </FrameLayout>
+
+                <Button
+                    android:id="@+id/clearBtn"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:text="✕ Clear"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="#B71C1C"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/saveBtn"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="💾  Save To History"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#1A5276"/>
+
+            <Button
+                android:id="@+id/stopCameraBtn"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:text="Stop Camera"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="20dp"
+                android:layout_gravity="center"
+                android:backgroundTint="#455A64"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_alignParentBottom="true"
+        android:background="#EDEDED"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="28dp"
+            android:src="@drawable/baseline_home_24"
+            android:padding="4dp"/>
+
+        <ImageView
+            android:id="@+id/nav_sign"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="28dp"
+            android:src="@drawable/hand_logo"
+            android:padding="4dp"/>
+
+        <ImageView
+            android:id="@+id/nav_speech"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="28dp"
+            android:src="@drawable/speech_icon"
+            android:padding="4dp"/>
+
+        <ImageView
+            android:id="@+id/nav_clone"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="28dp"
+            android:src="@drawable/mic"
+            android:padding="4dp"/>
+
+        <ImageView
+            android:id="@+id/nav_history"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="28dp"
+            android:src="@drawable/baseline_history_24"
+            android:padding="4dp"/>
+
+        <ImageView
+            android:id="@+id/nav_profile"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="28dp"
+            android:src="@drawable/baseline_person_24"
+            android:padding="4dp"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

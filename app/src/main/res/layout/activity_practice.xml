@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#031E33">
+
+    <!-- Header -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="#0B2A40">
+
+        <ImageView
+            android:id="@+id/backBtn"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            android:layout_centerVertical="true"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Practice Mode"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_centerInParent="true"/>
+
+        <TextView
+            android:id="@+id/scoreText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Score: 0"
+            android:textColor="#1DB4D6"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"/>
+    </RelativeLayout>
+
+    <!-- Tab Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:orientation="horizontal"
+        android:background="#0B2A40"
+        android:layout_marginTop="1dp">
+
+        <TextView
+            android:id="@+id/tabFlashcard"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:text="Flashcard"
+            android:gravity="center"
+            android:textColor="#031E33"
+            android:textStyle="bold"
+            android:background="#1DB4D6"/>
+
+        <TextView
+            android:id="@+id/tabWordBuilder"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:text="Word Practice"
+            android:gravity="center"
+            android:textColor="#1DB4D6"
+            android:background="#0B2A40"/>
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- FLASHCARD MODE — bilkul same, kuch nahi badla  -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/flashcardLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="20dp">
+
+        <!-- Progress -->
+        <TextView
+            android:id="@+id/progressText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1 / 39"
+            android:textColor="#5A7A8A"
+            android:textSize="14sp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- Sign Image Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/flashSignImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="#0D3B55"/>
+        </LinearLayout>
+
+        <!-- Question -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Yeh sign kaunsa letter hai?"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- 4 Options -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/option1"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="50dp"
+                android:layout_marginEnd="8dp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#0B2A40"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/option2"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="50dp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#0B2A40"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/option3"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="50dp"
+                android:layout_marginEnd="8dp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#0B2A40"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/option4"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="50dp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#0B2A40"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- WORD PRACTICE MODE — naya, simple, clean       -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/wordBuilderLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <!-- Word Progress: Letter 1 of 3 -->
+        <TextView
+            android:id="@+id/wordProgressText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Word 1/10  •  Letter 1/3"
+            android:textColor="#5A7A8A"
+            android:textSize="13sp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- Current Word Display -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/wordDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ماں"
+                android:textColor="#1DB4D6"
+                android:textSize="30sp"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- Current Letter being shown -->
+        <TextView
+            android:id="@+id/currentLetterText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="م  کا sign:"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- Sign Image -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center"
+            android:layout_marginBottom="20dp">
+
+            <ImageView
+                android:id="@+id/wordSignImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="#0D3B55"/>
+        </LinearLayout>
+
+        <!-- Next Button -->
+        <Button
+            android:id="@+id/nextLetterBtn"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Agla Letter ▶"
+            android:textColor="#031E33"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#1DB4D6"/>
+
+    </LinearLayout>
+
+</LinearLayout>
